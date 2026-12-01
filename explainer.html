@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unimall to your hostel – 24 second explainer</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14213d;--sun:#ffc233;--coral:#ff5a4d;--mint:#2ec4a6;--paper:#fff8e7;--bg:#0d1424;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--bg);font-family:'Bricolage Grotesque',system-ui,sans-serif}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:12px}
+#stage{position:relative;width:min(100%,960px);aspect-ratio:16/9;background:var(--paper);overflow:hidden;border-radius:14px;container-type:inline-size;color:var(--ink)}
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .4s;padding:4cqw}
+.scene.on{opacity:1;visibility:visible}
+h1,h2{font-weight:800;text-align:center;line-height:1.05}
+h2{font-size:5.4cqw}
+.sub{font-size:2.6cqw;font-weight:500;margin-top:1.2cqw;text-align:center}
+.bar{position:absolute;left:0;bottom:0;height:.8cqw;background:var(--coral);width:0}
+.on-run .bar{animation:prog 24s linear forwards}
+@keyframes prog{to{width:100%}}
+#replay{background:var(--sun);color:var(--ink);border:0;border-radius:99px;padding:10px 22px;font:800 16px 'Bricolage Grotesque',system-ui,sans-serif;cursor:pointer}
+#replay:focus-visible{outline:3px solid #fff;outline-offset:2px}
+/* scene 1 */
+.map{position:relative;width:86%;height:30cqw}
+.bld{position:absolute;bottom:4cqw;font-size:9cqw;line-height:1}
+.bld small{display:block;font-size:2.2cqw;font-weight:800;text-align:center}
+.trail{position:absolute;left:14%;right:14%;bottom:3.6cqw;border-top:.6cqw dashed var(--ink);opacity:.35}
+.walker{position:absolute;left:12%;bottom:4.6cqw;font-size:6cqw}
+#s1.on .walker{animation:walk 4s ease-in-out forwards}
+@keyframes walk{to{left:76%}}
+.sweat{position:absolute;font-size:3cqw;opacity:0}
+#s1.on .sweat{animation:pop 1s 1.6s infinite}
+@keyframes pop{0%{opacity:0;transform:translateY(0)}50%{opacity:1}100%{opacity:0;transform:translateY(-1.5cqw)}}
+/* scene 2 */
+.queue{display:flex;gap:1.1cqw;align-items:flex-end;margin:2cqw 0}
+.queue span{font-size:5.4cqw;opacity:0;transform:translateX(3cqw)}
+#s2.on .queue span{animation:in .3s forwards;animation-delay:calc(var(--i)*.22s)}
+@keyframes in{to{opacity:1;transform:none}}
+.timer{font-size:7cqw;font-weight:800;color:var(--coral);font-variant-numeric:tabular-nums}
+/* scene 3 */
+.form{background:#fff;border:.5cqw solid var(--ink);border-radius:2cqw;padding:2.2cqw 3cqw;width:48cqw;box-shadow:1cqw 1cqw 0 var(--ink)}
+.row{display:flex;align-items:center;justify-content:space-between;font-size:2.3cqw;padding:.9cqw 0;border-bottom:.2cqw solid #ddd}
+.row b{font-weight:500;opacity:.65}
+.val{display:inline-block;overflow:hidden;white-space:nowrap;width:0;font-weight:800}
+#s3.on .val{animation:type .7s steps(12) forwards;animation-delay:calc(var(--i)*.9s + .5s)}
+@keyframes type{to{width:var(--w)}}
+.btn{margin-top:1.6cqw;background:var(--mint);color:#fff;text-align:center;font-weight:800;font-size:2.5cqw;padding:1.1cqw;border-radius:1.2cqw}
+#s3.on .btn{animation:press .4s 4.4s}
+@keyframes press{50%{transform:scale(.92);background:var(--coral)}}
+.hd{font-size:4.4cqw;margin-bottom:2cqw}
+/* scene 4 */
+.road{position:relative;width:88%;height:20cqw;margin-top:1cqw}
+.road .line{position:absolute;left:8%;right:8%;bottom:3cqw;border-top:.6cqw dashed var(--ink);opacity:.35}
+.rider{position:absolute;left:7%;bottom:3.4cqw;font-size:7cqw}
+#s4.on .rider{animation:ride 3.4s .4s ease-in-out forwards}
+@keyframes ride{to{left:76%}}
+.drop{position:absolute;right:8%;top:0;font-size:5cqw;opacity:0}
+#s4.on .drop{animation:in .4s 3.9s forwards}
+/* scene 5 */
+.chip{background:var(--ink);color:var(--paper);font-weight:800;font-size:3cqw;padding:1.2cqw 3cqw;border-radius:99px;margin-top:2.4cqw}
+#s5.on h1{animation:grow .6s both}
+@keyframes grow{from{transform:scale(.8);opacity:0}}
+h1{font-size:6.6cqw}
+.pulse{animation:bob 1.2s infinite alternate}
+@keyframes bob{to{transform:translateY(-1cqw)}}
+@media (prefers-reduced-motion:reduce){.pulse{animation:none}}
+</style>
+</head>
+<body>
+<div id="stage">
+  <section class="scene" id="s1">
+    <h2>Need your Unimall order?</h2>
+    <div class="map">
+      <div class="bld" style="left:4%">🏫<small>Hostel</small></div>
+      <div class="bld" style="right:4%">🛍️<small>Unimall</small></div>
+      <div class="trail"></div>
+      <div class="walker">🚶<span class="sweat" style="left:5.5cqw;top:-2cqw">💦</span></div>
+    </div>
+    <p class="sub">Walk all the way from your hostel…</p>
+  </section>
+
+  <section class="scene" id="s2">
+    <h2>…then stand in a long line.</h2>
+    <div class="queue" id="q"></div>
+    <div class="timer"><span id="t">0</span> min waiting 😩</div>
+  </section>
+
+  <section class="scene" id="s3">
+    <h2 class="hd">There’s an easier way. Fill one form.</h2>
+    <div class="form">
+      <div class="row"><b>Phone number</b><span class="val" style="--w:19cqw;--i:0">80810 67622</span></div>
+      <div class="row"><b>Hostel no.</b><span class="val" style="--w:7cqw;--i:1">B-214</span></div>
+      <div class="row"><b>Order no.</b><span class="val" style="--w:9cqw;--i:2">#UM4821</span></div>
+      <div class="row"><b>Shop no.</b><span class="val" style="--w:5cqw;--i:3">S-17</span></div>
+      <div class="btn">Request delivery</div>
+    </div>
+  </section>
+
+  <section class="scene" id="s4">
+    <h2>We pick it up. We bring it to you.</h2>
+    <div class="road">
+      <div class="bld" style="left:0;bottom:3cqw;font-size:7cqw">🛍️</div>
+      <div class="line"></div>
+      <div class="rider">🛵</div>
+      <div class="bld" style="right:0;bottom:3cqw;font-size:7cqw">🏫</div>
+      <div class="drop">📦</div>
+    </div>
+    <p class="sub">Right to your hostel door.</p>
+  </section>
+
+  <section class="scene" id="s5">
+    <h1>Skip the line.<br>Get it at your hostel.</h1>
+    <div class="chip pulse">Just a minimal delivery fee</div>
+    <p class="sub" id="site"></p>
+  </section>
+  <div class="bar"></div>
+</div>
+<button id="replay">Replay</button>
+
+<script>
+const SITE="LPU Delivery";
+document.getElementById('site').textContent=SITE;
+const q=document.getElementById('q');
+for(let i=0;i<9;i++){const s=document.createElement('span');s.style.setProperty('--i',i);s.textContent=i%3?'🧍':'🧑‍🎓';q.appendChild(s)}
+const scenes=[...document.querySelectorAll('.scene')];
+const starts=[0,5,9,14,20]; /* seconds; total 24s */
+let timers=[],tick;
+function show(n){scenes.forEach((s,i)=>s.classList.toggle('on',i===n))}
+function run(){
+  timers.forEach(clearTimeout);clearInterval(tick);timers=[];
+  const stage=document.getElementById('stage');
+  stage.classList.remove('on-run');void stage.offsetWidth;stage.classList.add('on-run');
+  scenes.forEach(s=>{s.classList.remove('on')});
+  void stage.offsetWidth;
+  starts.forEach((t,i)=>timers.push(setTimeout(()=>{
+    show(i);
+    if(i===1){let m=0;const el=document.getElementById('t');el.textContent=0;
+      clearInterval(tick);tick=setInterval(()=>{m=Math.min(45,m+2);el.textContent=m},90)}
+  },t*1000)));
+}
+document.getElementById('replay').onclick=run;
+run();
+</script>
+</body>
+</html>

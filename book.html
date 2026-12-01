@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LPU Delivery - Book Delivery</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>LPU Delivery</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="book.html" class="active">Book Delivery</a>
+      <a href="track.html">My Orders</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Book Your Delivery</h2>
+    <p>Enter your details to get your parcel delivered below your hostel.</p>
+
+    <form id="deliveryForm">
+      <label for="studentName">Name:</label>
+      <input type="text" id="studentName" placeholder="Enter your full name" required />
+
+      <label for="mobileNumber">Mobile Number:</label>
+      <input type="tel" id="mobileNumber" placeholder="10-digit mobile number" maxlength="10" required />
+
+      <label for="hostelNo">Hostel No.:</label>
+      <input type="text" id="hostelNo" placeholder="e.g. BH-1, GH-2" required />
+
+      <label for="shopNo">Shop No. (Unimall):</label>
+      <input type="text" id="shopNo" placeholder="e.g. Shop 14" required />
+
+      <label for="packageSize">Package Size:</label>
+      <select id="packageSize">
+        <option value="10">Small Box - Rs. 10</option>
+        <option value="20">Big Order - Rs. 20</option>
+      </select>
+
+      <p id="chargeText"><strong>Total Charge: Rs. 10</strong></p>
+
+      <button type="submit">Submit Order</button>
+    </form>
+
+    <div id="formError" class="error"></div>
+    <div id="formSuccess" class="message"></div>
+  </main>
+
+  <footer>
+    LPU Delivery | Helpline: 8081067622
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
